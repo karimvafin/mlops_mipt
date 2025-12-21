@@ -1,0 +1,56 @@
+name: "ensemble"
+platform: "ensemble"
+max_batch_size: 512
+
+input [
+  {
+    name: "TEXT"
+    data_type: TYPE_STRING
+    dims: [ -1 ]
+  }
+]
+
+output [
+  {
+    name: "HEAD_OUTPUT"
+    data_type: TYPE_FP32
+    dims: [ 32 ]
+  }
+]
+
+ensemble_scheduling {
+  step [
+    {
+      model_name: "preprocess"
+      model_version: 1
+      input_map {
+        key: "TEXT"
+        value: "TEXT"
+      }
+      output_map {
+        key: "INPUT_IDS"
+        value: "INPUT_IDS"
+      }
+      output_map {
+        key: "ATTENTION_MASK"
+        value: "ATTENTION_MASK"
+      }
+    },
+    {
+      model_name: "onnx"
+      model_version: 1
+      input_map {
+        key: "INPUT_IDS"
+        value: "INPUT_IDS"
+      }
+      input_map {
+        key: "ATTENTION_MASK"
+        value: "ATTENTION_MASK"
+      }
+      output_map {
+        key: "HEAD_OUTPUT"
+        value: "HEAD_OUTPUT"
+      }
+    }
+  ]
+}

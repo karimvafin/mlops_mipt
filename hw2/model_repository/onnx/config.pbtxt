@@ -1,0 +1,31 @@
+name: "onnx"
+platform: "onnxruntime_onnx"
+max_batch_size: 512
+
+input [
+  {
+    name: "INPUT_IDS"
+    data_type: TYPE_INT64
+    dims: [ -1 ]
+  },
+  {
+    name: "ATTENTION_MASK"
+    data_type: TYPE_INT64
+    dims: [ -1 ]
+  }
+]
+
+output [
+  {
+    name: "HEAD_OUTPUT"
+    data_type: TYPE_FP32
+    dims: [ 32 ]
+  }
+]
+
+instance_group [
+  {
+    count: 1
+    kind: KIND_CPU
+  }
+]

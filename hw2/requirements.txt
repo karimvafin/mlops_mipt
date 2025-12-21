@@ -1,0 +1,9 @@
+numpy
+torch
+transformers
+thop
+onnx
+onnxruntime
+tritonclient
+gevent
+geventhttpclient
